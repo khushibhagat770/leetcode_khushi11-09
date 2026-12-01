@@ -1,15 +1,16 @@
-class Solution {
-public:
-    void rotate(vector<vector<int>>& matrix) { 
-        int n=matrix.size();
-        int i,j;
-        for(i=0;i<n;i++){
-            for(j=i+1;j<n;j++){
-                    swap(matrix[i][j],matrix[j][i]);
+class Solution{
+    public: 
+        void rotate(vector<vector<int>>& matrix){
+            int m = matrix.size();
+            int n = matrix[0].size();
+            vector<vector<int>>ans(n,vector<int>(n));
+            int k = 0;
+            for(int i = m-1;i>=0;i--){
+                for(int j = 0;j<n;j++){
+                    ans[j][k] = matrix[i][j];
+                }
+                k++;
             }
+            matrix = ans;
         }
-        for(i=0;i<n;i++){
-            reverse(matrix[i].begin(),matrix[i].end());
-        }
-    }
 };
